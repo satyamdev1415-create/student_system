@@ -1,0 +1,196 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="container">
+
+    <a href="/"
+       class="btn btn-dark mb-3">
+
+       Back to Home
+
+    </a>
+
+    <div class="card shadow p-4 mb-4">
+
+        <div class="d-flex justify-content-between align-items-center">
+
+            <div>
+
+                <h2>{{ student.name }}</h2>
+
+                <p class="text-muted mb-1">
+                    Email: {{ student.email }}
+                </p>
+
+                <p class="text-muted mb-1">
+                    Course: {{ student.course }}
+                </p>
+
+                <p class="text-muted">
+                    Phone: {{ student.phone }}
+                </p>
+
+                <a href="/edit-student/{{ student.id }}/"
+                   class="btn btn-warning">
+
+                   Edit Student
+
+                </a>
+
+                <a href="/delete-student/{{ student.id }}/"
+                   class="btn btn-danger">
+
+                   Delete Student
+
+                </a>
+
+                <a href="/add-marks/{{ student.id }}/"
+                   class="btn btn-primary">
+
+                   Add Marks
+
+                </a>
+
+                <a href="/add-attendance/{{ student.id }}/"
+                   class="btn btn-success">
+
+                   Add Attendance
+
+                </a>
+
+            </div>
+
+            <div>
+
+                {% if student.image %}
+
+                <img src="{{ student.image.url }}"
+                     width="120"
+                     height="120"
+                     class="rounded-circle">
+
+                {% else %}
+
+                <img src="https://cdn-icons-png.flaticon.com/512/3135/3135715.png"
+                     width="120">
+
+                {% endif %}
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- MARKS SECTION -->
+
+    <div class="card shadow p-4 mb-4">
+
+        <h3 class="mb-3 text-primary">
+            Student Marks
+        </h3>
+
+        <table class="table table-bordered table-hover">
+
+            <tr class="table-dark">
+
+                <th>Subject</th>
+
+                <th>Marks</th>
+
+            </tr>
+
+            {% for m in marks %}
+
+            <tr>
+
+                <td>{{ m.subject }}</td>
+
+                <td>{{ m.marks }}</td>
+
+            </tr>
+
+            {% empty %}
+
+            <tr>
+
+                <td colspan="2">
+
+                    No marks added
+
+                </td>
+
+            </tr>
+
+            {% endfor %}
+
+        </table>
+
+    </div>
+
+    <!-- ATTENDANCE SECTION -->
+
+    <div class="card shadow p-4">
+
+        <h3 class="mb-3 text-success">
+            Attendance
+        </h3>
+
+        <table class="table table-bordered table-hover">
+
+            <tr class="table-dark">
+
+                <th>Date</th>
+
+                <th>Status</th>
+
+            </tr>
+
+            {% for a in attendance %}
+
+            <tr>
+
+                <td>{{ a.date }}</td>
+
+                <td>
+
+                    {% if a.status %}
+
+                    <span class="badge bg-success">
+                        Present
+                    </span>
+
+                    {% else %}
+
+                    <span class="badge bg-danger">
+                        Absent
+                    </span>
+
+                    {% endif %}
+
+                </td>
+
+            </tr>
+
+            {% empty %}
+
+            <tr>
+
+                <td colspan="2">
+
+                    No attendance found
+
+                </td>
+
+            </tr>
+
+            {% endfor %}
+
+        </table>
+
+    </div>
+
+</div>
+
+{% endblock %}

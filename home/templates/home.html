@@ -1,0 +1,92 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="row mb-4">
+
+    <div class="col-md-4">
+
+        <div class="card shadow p-4 text-center">
+
+            <h3>
+                {{ total_students }}
+            </h3>
+
+            <p class="text-muted">
+                Total Students
+            </p>
+
+        </div>
+
+    </div>
+
+    <div class="col-md-4">
+
+        <div class="card shadow p-4 text-center">
+
+            <h3>
+                {{ total_marks }}
+            </h3>
+
+            <p class="text-muted">
+                Total Marks Entries
+            </p>
+
+        </div>
+
+    </div>
+
+    <div class="col-md-4">
+
+        <div class="card shadow p-4 text-center">
+
+            <h3>
+                {{ total_attendance }}
+            </h3>
+
+            <p class="text-muted">
+                Total Attendance
+            </p>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<h2>All Students</h2>
+
+<form method="GET" class="mb-3">
+    <input type="text" name="search" class="form-control" placeholder="Search student">
+</form>
+
+<a href="/add-student/" class="btn btn-primary mb-3">Add Student</a>
+
+<table class="table table-bordered">
+    <tr>
+        <th>Name</th>
+        <th>Email</th>
+        <th>Course</th>
+        <th>Phone</th>
+    </tr>
+
+    {% for student in students %}
+   <tr>
+    <td>
+        <a href="/student/{{ student.id }}/">
+            {{ student.name }}
+        </a>
+    </td>
+
+    <td>{{ student.email }}</td>
+    <td>{{ student.course }}</td>
+    <td>{{ student.phone }}</td>
+</tr>
+
+    {% endfor %}
+
+
+</table>
+
+</script>
+{% endblock %}
